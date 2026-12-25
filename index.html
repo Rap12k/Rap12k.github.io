@@ -1,51 +1,282 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title> Robert Pitter </title>
-<link rel="stylesheet" type="text/css" href="assets/fontawesome-free-5.0.10/web-fonts-with-css/css/fontawesome-all.css">
-<link href="https://fonts.googleapis.com/css?family=Roboto:400,500" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css?family=Roboto+Condensed" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css?family=Montserrat:400,800" rel="stylesheet">
-<link href="assets/css/resume.css" rel="stylesheet">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<style type="text/css">
-body	{
-    /*background-color: rgba(239,220,221,0.95);*/
-    background-color: black;
-	margin:	0;}
-
-.navul	{
-	list-style-type: none;
-	margin:	0;
-	padding:	0;
-	overflow:	hidden;
-    background-color: inherit;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-around;
-
+<meta charset="utf-8">
+<title>Robert Pitter</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Robert Pitter is an Implementation &amp; Support Specialist at Plato Alpha Design, with a background in customer experience, data analytics, application support and web development. Based in Grand Bahama, The Bahamas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --sky1:#4bbfec; --sky2:#e2f7f2;
+  --sun:#fff3b8; --sand:#ffe8bf; --sand2:#efcb93;
+  --far:#0c93b0;
+  --shallow:#8fe6dc; --mid:#35bfc4;
+  --deep:#00667a; --abyss:#032f3c;
+  --ink:#06262d;
+  --sail:#fffdf6; --sail2:#e6ddd0;
+  --land:#2f7d5b; --land2:#fbeccb;
+  --conch:#ff7f70;
 }
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--abyss);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,52px);margin-bottom:clamp(28px,4vw,52px)}
+h3{font-size:24px}
+p,ul,dl,dd{margin:0}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1.5px}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:4px}
+.in{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+.band{position:relative;padding-block:clamp(48px,6vw,88px) clamp(80px,10vw,140px)}
+.wave{position:absolute;left:0;bottom:-1px;width:100%;height:clamp(28px,5vw,72px);display:block}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--ink);font:600 17px Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn.fill{background:var(--ink);color:#fff}
+.btn:hover{background:var(--conch);border-color:var(--conch);color:#06262d}
+
+/* first screen */
+.hero{position:relative;overflow:hidden;min-height:clamp(750px,62vw,880px);background:linear-gradient(var(--sky1),var(--sky2) 68%)}
+.hero>svg{position:absolute;display:block}
+.clouds{left:0;top:0;width:100%;height:58%}
+.sun{width:clamp(130px,15vw,210px);right:19%;top:27%}
+.isle{width:clamp(230px,22vw,340px);left:7%;bottom:35.7%}
+.sea{left:0;bottom:-1px;width:100%;height:36%}
+.rest{overflow:visible;width:clamp(420px,56vw,800px);right:0;bottom:6%}
+.rest .sway{transform-origin:470px 340px;animation:sway 6s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
+nav{position:relative;z-index:2;display:flex;justify-content:flex-end;gap:clamp(16px,3vw,36px);padding-top:16px}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
+nav a:hover{text-decoration:underline;text-decoration-thickness:3px}
+.intro{position:relative;z-index:2;max-width:min(510px,42vw);padding-top:clamp(28px,5vw,76px)}
+h1{font-size:clamp(46px,6.6vw,84px);letter-spacing:-.02em}
+.intro p{font-size:clamp(18px,1.7vw,21px);line-height:1.45;margin:18px 0 26px}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+
+/* work */
+#work{background:var(--shallow);margin-top:-1px}
+.job{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:12px clamp(24px,5vw,72px);padding-block:clamp(26px,3vw,40px);border-top:2px solid var(--ink)}
+.job h3{font-size:clamp(24px,2.7vw,34px)}
+.job .at{font-weight:600;margin-top:8px}
+ul{padding:0;list-style:none}
+.job .prev{margin-top:12px;max-width:34ch}
+.job li{padding-block:7px;max-width:62ch}
+.job li:first-child{padding-top:2px}
+.job li+li{border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+.early{border-top:2px solid var(--ink);padding-top:clamp(26px,3vw,40px)}
+.early ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px clamp(20px,3vw,40px);margin-top:20px;font-size:16px}
+.early b{display:block;font:800 30px/1 Gabarito,Figtree,sans-serif;margin-bottom:8px}
+.early strong{display:block;font-weight:600;line-height:1.3;margin-bottom:6px}
+
+/* skills and education */
+#skills{background:var(--deep);color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px clamp(36px,7vw,110px)}
+dt{font-weight:600;color:#ffc4bb;margin-bottom:4px}
+dd{font:600 clamp(20px,2vw,25px)/1.35 Gabarito,Figtree,sans-serif}
+dd+dt{margin-top:26px}
+.edu p{margin-top:8px}
+.edu div+div{margin-top:36px}
+.edu .yr{color:#ffc4bb;font-weight:600}
+
+footer{background:var(--abyss);color:#fff;padding-block:14px 28px}
+footer .in{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px}
+footer span{margin-right:auto}
+footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+
+@media(max-width:860px){
+  .two{grid-template-columns:minmax(0,1fr)}
+  .early ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .intro{max-width:47vw}.sun{top:16%}
+}
+@media(max-width:680px){
+  .hero{min-height:810px}
+  nav{justify-content:flex-start;gap:28px}
+  .intro{max-width:none;padding-top:22px}
+  .rest{width:max(430px,86vw);right:-24px;bottom:4%}
+  .hero>.clouds,.hero>.isle{display:none}.sun{width:104px;right:-32px;top:66px}.sea{height:34%}
+  .job{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.rest .sway{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-	<!--Home-->
-<div class="landing-pg" id="Home">
-	<nav class="navbar">
-	        <ul class="navul">
-	        	<li class="menu" id="menu-feature"><a href="#Home">Home</a></li>
-	            <li	class="menu"><a href="experience.html">EXPERIENCE</a></li>
-						<li	class="menu"><a href="skills.html">SKILLS</a></li>
-						<li	class="menu"><a href="about.html">ABOUT ME</a></li>
-                        <li	class="menu"><a href="contact.html">CONTACT</a></li>
-                        <li	class="menu"><a href="https://www.linkedin.com/in/robert-pitter/" class="social"><i class="fab fa-linkedin-in fa-inverse fa-lg"></i></a><a href="https://www.github.com/Rap12k" class="social"><i class="fab fa-github fa-inverse fa-lg"></i></a></li>
-	        </ul>
-    </nav>
-    <main class="feature-text">
-        <p class="hero-feature">Robert Pitter</p>
-        <p class="hero-text">University Student &#9675; Technology Enthusiast &#9675; Bahamian</p>
-        <div class="hero-buttons">
-            <a class="hero-button-l" href="experience.html">My Experience</a>
-            <a class="hero-button-r" href="assets/documents/Resume_Robert_Pitter.pdf">My Resumè</a>
-        </div>
-    </main>
-</div>
+
+<header class="hero">
+  <svg class="clouds" viewBox="0 0 1200 460" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+    <path d="M330 76q4-20 28-20 10-22 38-16 18 4 22 20 28-2 32 16z" fill="#fff" opacity=".6"/>
+  </svg>
+
+  <svg class="sun" viewBox="0 0 230 190" aria-hidden="true">
+    <circle cx="94" cy="94" r="92" style="fill:var(--sun)" opacity=".4"/><circle cx="94" cy="94" r="64" style="fill:var(--sun)"/>
+    <path d="M108 168q4-26 32-25 12-30 48-24 28 4 33 28 9 0 9 21z" fill="#fff"/>
+  </svg>
+
+  <svg class="isle" viewBox="0 0 720 150" aria-hidden="true">
+    <path d="M0 142Q60 100 150 104T310 98T470 112T640 134L720 150Z" style="fill:var(--land)"/>
+    <path d="M60 150Q300 126 520 134T720 150Z" style="fill:var(--land2)"/>
+    <path d="M528 136L534 40H556L562 136Z" style="fill:var(--sail)"/>
+    <path d="M546 40H556L562 136H549Z" style="fill:var(--sail2)"/>
+    <path d="M532.6 62H557.4L558.6 80H531.4Z" fill="#e0483d"/>
+    <rect x="529" y="35" width="32" height="6" rx="2" fill="#7b2420"/>
+    <rect x="536" y="20" width="18" height="15" fill="#ffe9a8"/>
+    <path d="M533 21Q545 4 557 21Z" fill="#e0483d"/>
+    <path d="M574 138V118H604V138Z" style="fill:var(--sail)"/><path d="M569 119L589 104L609 119Z" fill="#e0483d"/>
+    <g fill="none" stroke-linecap="round" style="stroke:var(--land)" stroke-width="5">
+      <path d="M428 126Q434 90 424 60M424 60Q404 46 390 62M424 60Q412 38 396 40M424 60Q430 38 448 42M424 60Q446 50 456 68M424 60Q436 66 438 82"/>
+      <path d="M474 130Q478 106 488 84M488 84Q472 74 462 86M488 84Q482 66 468 68M488 84Q498 68 510 74M488 84Q506 82 508 98"/>
+    </g>
+  </svg>
+
+  <svg class="sea" viewBox="0 0 1600 380" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="g" x2="0" y2="1"><stop style="stop-color:var(--far)"/><stop offset=".45" style="stop-color:var(--shallow)"/></linearGradient></defs>
+    <path d="M0 0H1600V380H0Z" fill="url(#g)"/>
+    <path d="M0 74Q260 52 560 72T1100 68T1600 58V92Q1300 104 1000 92T440 100T0 104Z" style="fill:var(--mid)" opacity=".5"/>
+    <g fill="#fff" opacity=".6"><path d="M700 24h190l-30 4h-130zM1240 40h200l-40 5h-120zM180 38h120l-16 4h-84zM420 92h170l-30 4h-110zM90 116h110l-14 4h-80z"/></g>
+    <path d="M0 196Q300 150 700 142T1600 112V380H0Z" fill="#fff" opacity=".75"/>
+    <path d="M0 208Q300 164 700 154T1600 122V380H0Z" style="fill:var(--sand)"/>
+    <path d="M0 282Q380 246 800 262T1600 226V380H0Z" style="fill:var(--sand2)" opacity=".45"/>
+    <path d="M0 322Q240 300 480 320T960 322T1360 312T1600 320V380H0Z" fill="#fff"/>
+    <path d="M0 332Q240 310 480 330T960 332T1360 322T1600 330V380H0Z" style="fill:var(--shallow)"/>
+  </svg>
+
+  <svg class="rest" viewBox="0 0 900 720" role="img" aria-label="Someone relaxing in a hammock between two palm trees on a sunny beach, reading a book">
+    <defs><path id="frond" d="M0 0C50-48 130-50 200 34L168 14L172 44L138 8L138 42L106 0L102 34L74-4L66 24L44-6L34 14L18-2Z"/></defs>
+    <g style="fill:var(--sand2)"><ellipse cx="470" cy="652" rx="250" ry="17"/><ellipse cx="160" cy="650" rx="86" ry="12"/><ellipse cx="832" cy="654" rx="80" ry="12"/></g>
+    <path d="M98 650C130 500 146 320 203 140L223 146C188 330 176 500 156 650Z" fill="#a8693c"/>
+    <path d="M128 650C156 500 170 320 213 143L223 146C188 330 176 500 156 650Z" fill="#824c29"/>
+    <path d="M766 655C796 480 776 280 700 104L718 94C808 270 840 470 826 655Z" fill="#a8693c"/>
+    <path d="M800 655C818 480 794 280 709 99L718 94C808 270 840 470 826 655Z" fill="#824c29"/>
+    <g fill="none" stroke="#6d3e20" stroke-width="3" opacity=".55"><path d="M112 590q24 10 52 0M124 530q22 9 46 0M136 465q20 8 40 0M148 290q18 7 36 0M164 235q16 6 32 0M782 595q26 9 50 0M788 535q24 8 46 0M790 470q22 7 42 0M770 285q18 4 32-8M750 225q16 2 28-9"/></g>
+    <use href="#frond" fill="#1d6b4a" transform="translate(213 140) scale(0.9 0.9) rotate(-62)"/><use href="#frond" fill="#1d6b4a" transform="translate(213 140) scale(-0.9 0.9) rotate(-58)"/><use href="#frond" fill="#1d6b4a" transform="translate(213 140) scale(0.9 0.9) rotate(38)"/><use href="#frond" fill="#1d6b4a" transform="translate(213 140) scale(-0.9 0.9) rotate(42)"/><use href="#frond" fill="#2f9160" transform="translate(213 140) scale(0.9 0.9) rotate(-26)"/><use href="#frond" fill="#2f9160" transform="translate(213 140) scale(-0.9 0.9) rotate(-22)"/><use href="#frond" fill="#2f9160" transform="translate(213 140) scale(0.9 0.9) rotate(8)"/><use href="#frond" fill="#2f9160" transform="translate(213 140) scale(-0.9 0.9) rotate(10)"/><g fill="#7a4a2b"><circle cx="203" cy="152" r="11"/><circle cx="224" cy="154" r="12"/><circle cx="213" cy="162" r="10"/></g>
+    <use href="#frond" fill="#1d6b4a" transform="translate(709 98) scale(1.08 1.08) rotate(-62)"/><use href="#frond" fill="#1d6b4a" transform="translate(709 98) scale(-1.08 1.08) rotate(-58)"/><use href="#frond" fill="#1d6b4a" transform="translate(709 98) scale(1.08 1.08) rotate(38)"/><use href="#frond" fill="#1d6b4a" transform="translate(709 98) scale(-1.08 1.08) rotate(42)"/><use href="#frond" fill="#2f9160" transform="translate(709 98) scale(1.08 1.08) rotate(-26)"/><use href="#frond" fill="#2f9160" transform="translate(709 98) scale(-1.08 1.08) rotate(-22)"/><use href="#frond" fill="#2f9160" transform="translate(709 98) scale(1.08 1.08) rotate(8)"/><use href="#frond" fill="#2f9160" transform="translate(709 98) scale(-1.08 1.08) rotate(10)"/><g fill="#7a4a2b"><circle cx="699" cy="110" r="11"/><circle cx="720" cy="112" r="12"/><circle cx="709" cy="120" r="10"/></g>
+    <g class="sway">
+      <g fill="none" stroke="#fff8e6" stroke-width="5" stroke-linecap="round"><path d="M168 350L252 402M784 338L694 394"/><path d="M156 344q14 10 30 4M770 330q14 10 28 2" stroke-width="9"/></g>
+      <path d="M252 402Q470 500 694 394Q600 600 470 600T252 402Z" fill="#c8483c"/>
+      <!-- far leg, near leg -->
+      <path d="M452 512L352 462L292 446" fill="none" stroke="#6b3f28" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M296 452Q276 448 274 424Q276 412 288 416L306 436Z" fill="#6b3f28"/>
+      <path d="M458 506L386 410L342 484" fill="none" stroke="#855034" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M472 528L440 486L396 428" fill="none" stroke="#06485a" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- pillow, torso -->
+      <path d="M598 388Q650 352 678 394Q676 446 622 462Q586 440 598 388Z" fill="#fffdf6"/>
+      <path d="M446 508Q500 446 560 412Q602 404 612 440Q606 500 500 556Q452 552 446 508Z" fill="#ffc940"/>
+      <path d="M500 556Q606 500 612 440Q604 420 588 412Q590 470 470 546Z" fill="#e3a620"/>
+      <!-- head -->
+      <path d="M582 424L604 392L624 412L604 438Z" fill="#744429"/>
+      <path d="M582 366Q584 334 616 332Q650 334 650 368Q648 404 616 408Q590 406 584 388L574 382Z" fill="#855034"/>
+      <path d="M584 356Q582 322 618 320Q660 322 658 366Q654 398 630 404Q636 384 626 374Q628 354 612 352Q598 358 584 356Z" fill="#24150f"/>
+      <circle cx="622" cy="376" r="8" fill="#855034"/>
+      <path d="M582 366h16q0 13-9 13q-7 0-7-13zM598 368L622 372" fill="#06262d" stroke="#06262d" stroke-width="3"/>
+      <path d="M588 393q6 5 13 2" fill="none" stroke="#4a2616" stroke-width="3" stroke-linecap="round"/>
+      <!-- book, arm -->
+      <path d="M452 352L508 334L526 398L470 416Z" fill="#fff"/>
+      <path d="M446 346L502 328L508 334L452 352L470 416L464 412Z" fill="#a9341f"/>
+      <path d="M446 346L496 330L514 394L464 412Z" fill="#ff7f70"/>
+      <path d="M462 356L488 348M466 368L486 362" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <path d="M574 440L530 470L506 410" fill="none" stroke="#855034" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M580 434L548 458" stroke="#ffd35e" stroke-width="35" stroke-linecap="round"/>
+      <!-- front of hammock -->
+      <path d="M252 402Q350 560 480 548T694 394Q640 640 470 622T252 402Z" fill="#ff7f70"/>
+      <path d="M252 402Q346 586 478 578T694 394Q652 610 474 598T252 402Z" fill="#fffdf6"/>
+      <path d="M252 402Q350 560 480 548T694 394Q610 562 480 558T252 402Z" fill="#c8483c"/>
+    </g>
+    <!-- books and a coconut on the sand -->
+    <g><path d="M318 640h92v16h-92z" fill="#00809a"/><path d="M326 643h84v10h-84z" fill="#fff"/><path d="M328 624h76v16h-76z" fill="#ffc940"/><path d="M328 627h70v10h-70z" fill="#fff"/>
+    <path d="M556 622Q556 660 588 660T620 622Z" fill="#7a4a2b"/><ellipse cx="588" cy="622" rx="32" ry="9" fill="#fffdf6"/><path d="M592 622L606 584L620 580" fill="none" stroke="#ff7f70" stroke-width="5" stroke-linecap="round"/></g>
+  </svg>
+
+  <div class="in">
+    <nav aria-label="Main"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#credentials">Credentials</a></nav>
+    <div class="intro">
+      <h1>Robert Pitter</h1>
+      <p>I’m an Implementation &amp; Support Specialist at Plato Alpha Design, with a background in customer experience, data analytics, application support and web development. Based in Grand Bahama, The Bahamas.</p>
+      <div class="go"><a class="btn fill" href="assets/documents/Resume_Robert_Pitter.pdf">View resume</a></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="work">
+  <div class="in">
+    <h2>Work experience</h2>
+    <article class="job">
+      <div><h3>Implementation &amp; Support Specialist</h3><p class="at">Plato Alpha Design</p><p>July 2026 to present</p></div>
+      <ul>
+        <li>Manage TriblockHR rollouts and help clients get up and running.</li>
+        <li>Set up the platform, transfer client data and train staff.</li>
+        <li>Provide ongoing technical support for TriblockHR users.</li>
+      </ul>
+    </article>
+    <article class="job">
+      <div><h3>Customer Experience Specialist</h3><p class="at">Cable Bahamas</p><p>September 2023 to June 2026</p></div>
+      <ul>
+        <li>Built and maintained customer experience dashboards with Tableau, Python and Excel, used for leadership reporting and performance reviews.</li>
+        <li>Developed executive-ready reporting on customer experience, service and operational metrics for multiple consumer brands.</li>
+        <li>Automated data preparation in Python, reducing manual effort and shortening report turnaround.</li>
+        <li>Combined data from several business areas to surface trends, anomalies and emerging service issues sooner.</li>
+        <li>Turned customer feedback and performance data into concise insights for executives and department leaders.</li>
+      </ul>
+    </article>
+    <article class="job">
+      <div><h3>Application Support Representative</h3><p class="at">CrimsonLogic Caribbean</p><p>February 2021 to September 2023</p><p class="prev">Joined as Information Technology Consultant, February 2019 to February 2021</p></div>
+      <ul>
+        <li>Provided L1 and L2 technical support.</li>
+        <li>Ran automation and integration testing.</li>
+        <li>Delivered integration training and kept stakeholders informed.</li>
+        <li>Gathered requirements from stakeholders.</li>
+      </ul>
+    </article>
+    <article class="job">
+      <div><h3>Web Developer</h3><p class="at">ABC Shipping Services</p><p>September to October 2021</p></div>
+      <ul><li>Developed a responsive company website and took it from design through to go-live.</li></ul>
+    </article>
+    <article class="job">
+      <div><h3>Junior Web Developer</h3><p class="at">Quantum Immunotherapy</p><p>August 2018 to February 2019</p></div>
+      <ul>
+        <li>Developed an online application form for interested clients.</li>
+        <li>Helped redesign the website responsively and migrate it from the previous one.</li>
+      </ul>
+    </article>
+    <div class="early">
+      <h3>Internships in Grand Bahama</h3>
+      <ul>
+        <li><b>2017</b><strong>Bahamas Telecommunications Company</strong>Troubleshot customers’ phones, handled sales and reported daily on inventory.</li>
+        <li><b>2016</b><strong>Parliamentary Registration Department</strong>Helped people register and prepared voter’s cards for final processing.</li>
+        <li><b>2015</b><strong>Grand Bahama Island Tourism Board</strong>Welcomed visitors, designed social posts and reported on island tours.</li>
+        <li><b>2013</b><strong>Bahamas Telecommunications Company</strong>Created a database of fuel records and exported it to Excel for analysis.</li>
+      </ul>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1600 72" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40Q200 0 420 30T840 34T1240 24T1600 36V72H0Z" style="fill:var(--deep)"/></svg>
+</section>
+
+<section class="band" id="skills">
+  <div class="in two">
+    <div>
+      <h2>Skills</h2>
+      <dl>
+        <dt>Data and reporting</dt><dd>Tableau Desktop, Tableau Prep, Python, Excel, SQL, PostgreSQL</dd>
+        <dt>Delivery</dt><dd>Project management, requirements gathering, user training</dd>
+        <dt>Web</dt><dd>HTML, CSS, Sass, JavaScript, PHP</dd>
+        <dt>Support, testing and networking</dt><dd>Postman, Wireshark, Linux, Windows, PowerShell, shell scripting, Git, computer repair</dd>
+        <dt>Languages</dt><dd>English, and Spanish at an intermediate level</dd>
+      </dl>
+    </div>
+    <div class="edu" id="credentials">
+      <h2>Credentials</h2>
+      <div><p class="yr">May 2024</p><h3>Bachelor of Business Administration, Computer Information Systems</h3><p>University of The Bahamas, with a concentration in networking. Coursework covered database programming, network administration, systems analysis and information security.</p></div>
+      <div><p class="yr">May 2023</p><h3>Certified Associate in Project Management (CAPM)®</h3><p>Project Management Institute, valid through May 2029.</p></div>
+      <div><p class="yr">2015</p><h3>International Baccalaureate Diploma</h3><p>Lucaya International School. Higher level Chemistry, English Literature and Spanish.</p></div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1600 72" preserveAspectRatio="none" aria-hidden="true"><path d="M0 36Q220 8 460 32T900 40T1280 26T1600 40V72H0Z" style="fill:var(--abyss)"/></svg>
+</section>
+
+</main>
+
+<footer><div class="in"><span>Robert Pitter, Grand Bahama, The Bahamas</span><a href="https://www.linkedin.com/in/robert-pitter/">LinkedIn</a><a href="https://github.com/Rap12k">GitHub</a></div></footer>
+</body>
+</html>
